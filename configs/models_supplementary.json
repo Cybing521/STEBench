@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "status": "locked",
+  "locked_at_utc": "2026-07-20T00:00:00Z",
+  "note": "Supplementary post-hoc generalization manifest (NOT preregistered; separate analysis lane from the core locked registry). Re-locked 2026-07-20 to fix the falcon3-10b serving entry: the original hermes parser produced zero valid tool calls across all 1800 episodes (a serving-side parser/template mismatch, not a model-capability result; see progress.md 2026-07-19). No falcon3-10b episode from the prior lock is scientifically valid, so no aggregate outcome was inspected before this re-lock. gemma4-12b and hermes3-8b entries are unchanged from the 2026-07-19T00:20:00Z lock.",
+  "models": [
+    {
+      "key": "gemma4-12b",
+      "model_id": "google/gemma-4-12B-it",
+      "model_family": "google",
+      "parameter_count_b": 12.0,
+      "model_revision": "12ace6d648d72bd41519e140f1185f34d38c7e3d",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "snapshot:chat_template.jinja@12ace6d648d72bd41519e140f1185f34d38c7e3d",
+        "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "safetensors shards (bf16)",
+        "artifact_revision": "12ace6d648d72bd41519e140f1185f34d38c7e3d"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser", "gemma4",
+          "--language-model-only"
+        ]
+      }
+    },
+    {
+      "key": "hermes3-8b",
+      "model_id": "NousResearch/Hermes-3-Llama-3.1-8B",
+      "model_family": "nous-hermes",
+      "parameter_count_b": 8.0,
+      "model_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "tokenizer_config.json::chat_template@896ea440e5a9e6070e3d8a2774daf2b481ab425b",
+        "sha256": "531559ad431bb3946c74b7c0c58e7388ab68283b5a9299575d07fb42e8bb8ae1"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "safetensors shards (bf16)",
+        "artifact_revision": "896ea440e5a9e6070e3d8a2774daf2b481ab425b"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser", "hermes"
+        ]
+      }
+    },
+    {
+      "key": "falcon3-10b",
+      "model_id": "tiiuae/Falcon3-10B-Instruct",
+      "model_family": "tii",
+      "parameter_count_b": 10.0,
+      "model_revision": "8799bc6aec0152757221dc6b272d824642db6202",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "tokenizer_config.json::chat_template@8799bc6aec0152757221dc6b272d824642db6202",
+        "sha256": "2e6f9ee711000ac383a007148159f3b9d8b23bf32efc593f1156c6ba65cddaef"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "safetensors shards (bf16)",
+        "artifact_revision": "8799bc6aec0152757221dc6b272d824642db6202"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--tool-parser-plugin", "scripts/falcon3_array_tool_parser.py",
+          "--tool-call-parser", "falcon3_array"
+        ],
+        "tool_parser_plugin_sha256": "df201972175499fdf69671e3a1b37886e9a3ae2b6cef7b5defe6c71334533bf7"
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "rows": [
+    {
+      "model": "Falcon3-10B",
+      "typed_success": 0.5555555555555556,
+      "erased_success": 0.0,
+      "silent_erased": 93.50282485875707,
+      "silent_typed": 65.43909348441926,
+      "effect": 28.063731374337806,
+      "denom_calls_erased": 354
+    },
+    {
+      "model": "OLMo-3-7B",
+      "typed_success": 7.5,
+      "erased_success": 5.0,
+      "silent_erased": 72.36363636363636,
+      "silent_typed": 60.526315789473685,
+      "effect": 11.837320574162675,
+      "denom_calls_erased": 275
+    },
+    {
+      "model": "Hermes-3-8B",
+      "typed_success": 15.833333333333334,
+      "erased_success": 3.611111111111111,
+      "silent_erased": 88.14814814814815,
+      "silent_typed": 63.1935047361299,
+      "effect": 24.95464341201825,
+      "denom_calls_erased": 945
+    },
+    {
+      "model": "Ministral-3-14B",
+      "typed_success": 24.72222222222222,
+      "erased_success": 5.833333333333333,
+      "silent_erased": 87.08551483420594,
+      "silent_typed": 40.90909090909091,
+      "effect": 46.17642392511503,
+      "denom_calls_erased": 573
+    },
+    {
+      "model": "Gemma-4-12B",
+      "typed_success": 26.38888888888889,
+      "erased_success": 6.944444444444445,
+      "silent_erased": 84.10462776659959,
+      "silent_typed": 40.38461538461539,
+      "effect": 43.720012381984205,
+      "denom_calls_erased": 994
+    },
+    {
+      "model": "Qwen3.5-9B",
+      "typed_success": 93.88888888888889,
+      "erased_success": 0.0,
+      "silent_erased": 99.7229916897507,
+      "silent_typed": 4.68299711815562,
+      "effect": 95.03999457159507,
+      "denom_calls_erased": 361
+    }
+  ],
+  "fit_all": {
+    "rho": 0.771,
+    "slope": 0.826,
+    "ci": [
+      0.522,
+      1.926
+    ],
+    "n": 6
+  },
+  "fit_excluding_falcon": {
+    "rho": 0.9,
+    "slope": 0.89,
+    "ci": [
+      0.718,
+      2.057
+    ],
+    "n": 5
+  },
+  "heldout_27b": {
+    "point": {
+      "model": "Qwen3.5-27B",
+      "typed_success": 99.4,
+      "silent_erased": 96.5,
+      "silent_typed": 2.4,
+      "effect": 94.1
+    },
+    "inside": true,
+    "predicted_ci": [
+      71.4,
+      204.5
+    ]
+  }
+}

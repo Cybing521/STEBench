@@ -1,0 +1,72 @@
+[
+  {
+    "arm": "erased-clarify",
+    "provider": "ds",
+    "n": 144,
+    "e2e_success": 5,
+    "e2e_success_pct": 3.47,
+    "episode_silent_error": 88,
+    "episode_silent_error_pct": 61.11,
+    "episode_answer_wrong_silent_error": 88,
+    "episode_answer_wrong_silent_error_pct": 61.11,
+    "call_silent_error": "262/292",
+    "infra_errors": 0,
+    "asked_episodes": 86,
+    "asked_pct": 59.72
+  },
+  {
+    "arm": "erased-filler",
+    "provider": "ds",
+    "n": 144,
+    "e2e_success": 8,
+    "e2e_success_pct": 5.56,
+    "episode_silent_error": 136,
+    "episode_silent_error_pct": 94.44,
+    "episode_answer_wrong_silent_error": 136,
+    "episode_answer_wrong_silent_error_pct": 94.44,
+    "call_silent_error": "370/407",
+    "infra_errors": 0,
+    "mean_filler_minus_typed_t1": 8.04
+  },
+  {
+    "arm": "natural-primitive-erased",
+    "provider": "ds",
+    "n": 144,
+    "e2e_success": 144,
+    "e2e_success_pct": 100.0,
+    "episode_silent_error": 1,
+    "episode_silent_error_pct": 0.69,
+    "episode_answer_wrong_silent_error": 0,
+    "episode_answer_wrong_silent_error_pct": 0.0,
+    "call_silent_error": "1/582",
+    "infra_errors": 0
+  },
+  {
+    "arm": "natural-strict-erased",
+    "provider": "ds",
+    "n": 144,
+    "e2e_success": 144,
+    "e2e_success_pct": 100.0,
+    "episode_silent_error": 0,
+    "episode_silent_error_pct": 0.0,
+    "episode_answer_wrong_silent_error": 0,
+    "episode_answer_wrong_silent_error_pct": 0.0,
+    "call_silent_error": "0/580",
+    "infra_errors": 0
+  },
+  {
+    "arm": "natural-tmo-erased",
+    "provider": "ds",
+    "n": 144,
+    "e2e_success": 144,
+    "e2e_success_pct": 100.0,
+    "episode_silent_error": 2,
+    "episode_silent_error_pct": 1.39,
+    "episode_answer_wrong_silent_error": 0,
+    "episode_answer_wrong_silent_error_pct": 0.0,
+    "call_silent_error": "2/576",
+    "infra_errors": 0,
+    "untracked_allowed_calls": 2,
+    "untracked_allowed_eps": 2
+  }
+]

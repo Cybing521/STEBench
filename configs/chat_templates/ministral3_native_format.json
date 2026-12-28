@@ -1,0 +1,12 @@
+{
+  "format": "mistral-common native instruct protocol",
+  "mistral_common_version": "1.11.5",
+  "vllm_renderer": "vllm.renderers.mistral.MistralRenderer",
+  "vllm_tokenizer": "vllm.tokenizers.mistral.MistralTokenizer",
+  "instruct_tokenizer": "mistral_common.tokens.tokenizers.instruct.InstructTokenizerV13",
+  "tokenizer_backend": "mistral_common.tokens.tokenizers.tekken.Tekkenizer",
+  "tokenizer_version": 13,
+  "tokenizer_source": "snapshot tekken.json",
+  "tokenizer_sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843",
+  "validation_mode": "test"
+}

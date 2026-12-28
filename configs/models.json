@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "status": "locked",
+  "locked_at_utc": "2026-07-16T11:50:00Z",
+  "note": "Locked after three-family smoke probes passed on the 48GB RTX 4090 host. Do not edit after inspecting aggregate pilot outcomes.",
+  "models": [
+    {
+      "key": "qwen35-9b",
+      "model_id": "Qwen/Qwen3.5-9B",
+      "model_family": "qwen",
+      "parameter_count_b": 9.0,
+      "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "snapshot:chat_template.jinja@c202236235762e1c871ad0ccb60c8ee5ba337b9a; served with default-chat-template-kwargs enable_thinking=false",
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "model.safetensors-00001..00004-of-00004.safetensors",
+        "artifact_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--tool-call-parser", "qwen3_coder",
+          "--reasoning-parser", "qwen3",
+          "--language-model-only",
+          "--default-chat-template-kwargs", "{\"enable_thinking\":false}"
+        ]
+      }
+    },
+    {
+      "key": "ministral3-14b",
+      "model_id": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+      "model_family": "mistral",
+      "parameter_count_b": 14.0,
+      "model_revision": "5187c3c593fe286a388a5308cb06e5fb01ed8c11",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "mistral-common 1.11.5 instruct-v13 protocol; tekken.json@5187c3c593fe286a388a5308cb06e5fb01ed8c11",
+        "sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "consolidated.safetensors (27890132928 bytes, sha256 52c3772c85a9fdd26ac51a2f42aae24316f7fc797a2e95fa5e45837876897b01)",
+        "artifact_revision": "5187c3c593fe286a388a5308cb06e5fb01ed8c11"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--tokenizer-mode", "mistral",
+          "--config-format", "mistral",
+          "--load-format", "mistral",
+          "--tool-call-parser", "mistral"
+        ]
+      }
+    },
+    {
+      "key": "olmo3-7b",
+      "model_id": "allenai/Olmo-3-7B-Instruct",
+      "model_family": "olmo",
+      "parameter_count_b": 7.0,
+      "model_revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc",
+      "endpoint_url": "http://127.0.0.1:8000/v1/chat/completions",
+      "chat_template": {
+        "source": "project:configs/chat_templates/olmo3_vllm.jinja (official template plus undefined-tools default)",
+        "sha256": "69c9c09e966a5e36f61ddfff4c655e10138178ad291ac830f4008925e6ac55f4"
+      },
+      "quantization": {
+        "method": "none-bf16",
+        "bits": 16,
+        "artifact": "model-00001..00003-of-00003.safetensors",
+        "artifact_revision": "6e5971d9eba42665f5bd5a0fcf047f299ce1dccc"
+      },
+      "serving": {
+        "engine": "vllm",
+        "version": "0.23.1rc1.dev1141+g7aab6e268",
+        "launch_args": [
+          "--host", "127.0.0.1",
+          "--port", "8000",
+          "--tensor-parallel-size", "1",
+          "--dtype", "bfloat16",
+          "--max-model-len", "32768",
+          "--max-num-seqs", "1",
+          "--gpu-memory-utilization", "0.90",
+          "--generation-config", "vllm",
+          "--seed", "424242",
+          "--enable-auto-tool-choice",
+          "--chat-template", "configs/chat_templates/olmo3_vllm.jinja",
+          "--tool-call-parser", "olmo3"
+        ]
+      }
+    }
+  ]
+}

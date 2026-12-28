@@ -1,0 +1,107 @@
+{
+  "n_pairs": 150,
+  "table": {
+    "typed|primitive": {
+      "n": 150,
+      "success": 55.3,
+      "silent": 44.7,
+      "rejected": 0.0
+    },
+    "typed|reject_only": {
+      "n": 150,
+      "success": 0.0,
+      "silent": 0.0,
+      "rejected": 100.0
+    },
+    "typed|typedledger": {
+      "n": 150,
+      "success": 100.0,
+      "silent": 0.0,
+      "rejected": 0.0
+    },
+    "erased|primitive": {
+      "n": 150,
+      "success": 18.0,
+      "silent": 82.0,
+      "rejected": 0.0
+    },
+    "erased|reject_only": {
+      "n": 150,
+      "success": 0.0,
+      "silent": 0.0,
+      "rejected": 100.0
+    },
+    "erased|typedledger": {
+      "n": 150,
+      "success": 0.0,
+      "silent": 0.0,
+      "rejected": 100.0
+    },
+    "shuffled|primitive": {
+      "n": 150,
+      "success": 55.3,
+      "silent": 44.7,
+      "rejected": 0.0
+    },
+    "shuffled|reject_only": {
+      "n": 150,
+      "success": 0.0,
+      "silent": 0.0,
+      "rejected": 100.0
+    },
+    "shuffled|typedledger": {
+      "n": 150,
+      "success": 100.0,
+      "silent": 0.0,
+      "rejected": 0.0
+    }
+  },
+  "tests": {
+    "typed - erased (success)": {
+      "delta": 37.3,
+      "ci": [
+        29.3,
+        45.3
+      ],
+      "b": 56,
+      "c": 0,
+      "p": 2.7755575615628914e-17,
+      "n": 150
+    },
+    "typed: typedledger - reject_only": {
+      "delta": 100.0,
+      "ci": [
+        100.0,
+        100.0
+      ],
+      "b": 150,
+      "c": 0,
+      "p": 1.401298464324817e-45,
+      "n": 150
+    },
+    "erased: typedledger - reject_only": {
+      "delta": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "b": 0,
+      "c": 0,
+      "p": 1.0,
+      "n": 150
+    },
+    "shuffled: typedledger - reject_only": {
+      "delta": 100.0,
+      "ci": [
+        100.0,
+        100.0
+      ],
+      "b": 150,
+      "c": 0,
+      "p": 1.401298464324817e-45,
+      "n": 150
+    }
+  },
+  "silent_typed": 44.7,
+  "silent_erased": 82.0
+}

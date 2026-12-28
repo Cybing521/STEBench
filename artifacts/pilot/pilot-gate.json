@@ -1,0 +1,72 @@
+{
+  "criteria": {
+    "complexity_effect": {
+      "minimum_models": 2,
+      "models_with_increase": 2,
+      "passed": true
+    },
+    "erasure_effect": {
+      "minimum_models": 2,
+      "models_meeting_threshold": 2,
+      "passed": true,
+      "threshold_pp": 8.0
+    },
+    "typedledger_false_rejection": {
+      "maximum_percent": 3.0,
+      "observed_percent": 0.0,
+      "oracle_valid_call_count": 148,
+      "passed": true
+    },
+    "typedledger_success": {
+      "observed_delta_pp": 16.11111111111111,
+      "passed": true,
+      "threshold_pp": 10.0
+    }
+  },
+  "diagnostics": [],
+  "model_effects": {
+    "Qwen/Qwen3.5-9B": {
+      "complexity_error_increase": false,
+      "depth_semantic_error_rates": {
+        "2": 1.0,
+        "4": 1.0,
+        "6": 1.0
+      },
+      "distractor_semantic_error_rates": {
+        "0": 1.0,
+        "4": 1.0
+      },
+      "erasure_silent_call_rate_delta_pp": 97.48953974895397,
+      "typedledger_success_delta_pp": 16.666666666666664
+    },
+    "allenai/Olmo-3-7B-Instruct": {
+      "complexity_error_increase": true,
+      "depth_semantic_error_rates": {
+        "2": 0.5789473684210527,
+        "4": 0.7222222222222222,
+        "6": 1.0
+      },
+      "distractor_semantic_error_rates": {
+        "0": 0.6136363636363636,
+        "4": 0.9333333333333333
+      },
+      "erasure_silent_call_rate_delta_pp": 6.3508270369614035,
+      "typedledger_success_delta_pp": 5.0
+    },
+    "mistralai/Ministral-3-14B-Instruct-2512-BF16": {
+      "complexity_error_increase": true,
+      "depth_semantic_error_rates": {
+        "2": 0.7352941176470589,
+        "4": 0.8823529411764706,
+        "6": 0.9310344827586207
+      },
+      "distractor_semantic_error_rates": {
+        "0": 0.7073170731707317,
+        "4": 0.9464285714285714
+      },
+      "erasure_silent_call_rate_delta_pp": 41.13227328324306,
+      "typedledger_success_delta_pp": 26.666666666666668
+    }
+  },
+  "status": "PASS"
+}

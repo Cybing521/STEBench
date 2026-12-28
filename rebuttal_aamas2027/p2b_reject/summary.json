@@ -1,0 +1,20 @@
+{
+  "n": 50,
+  "constructible": 44,
+  "typed_ledger_oracle_success": "48/50 (96.0%)",
+  "typed_ledger_inferred_success": "42/50 (84.0%)",
+  "reject_only_inferred_success": "40/50 (80.0%)",
+  "delta_ledger_minus_reject_pp": 4.0,
+  "ci95_pp": [
+    0.0,
+    10.0
+  ],
+  "discordant_ledger_only_vs_reject_only": [
+    2,
+    0
+  ],
+  "mcnemar_exact_p": 0.5,
+  "reject_only_inferred_silent_calls": "5/98",
+  "reject_only_inferred_silent_episodes": "5/50",
+  "reject_only_inferred_false_rejections": "9/102"
+}

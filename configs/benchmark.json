@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "families": ["nominal_id", "unit"],
+  "depths": [2, 4, 6],
+  "distractor_counts": [0, 2, 4],
+  "conditions": ["erased", "typed", "shuffled"],
+  "infrastructure_seed_range": [0, 59],
+  "pilot": {
+    "seed_start": 1000,
+    "seeds_per_cell": 5,
+    "distractor_counts": [0, 4],
+    "base_task_count": 60
+  },
+  "full": {
+    "seed_start": 2000,
+    "seeds_per_cell": 20,
+    "distractor_counts": [0, 2, 4],
+    "base_task_count": 360
+  },
+  "max_tool_turns": 10,
+  "decoding": {
+    "temperature": 0.0,
+    "trajectories_per_task": 1
+  },
+  "model_protocol": {
+    "required_model_count": 3,
+    "minimum_parameter_count_b": 7.0,
+    "maximum_parameter_count_b": 20.0,
+    "require_distinct_families": true
+  },
+  "go_no_go": {
+    "minimum_erasure_silent_error_delta_pp": 8.0,
+    "minimum_typedledger_success_delta_pp": 10.0,
+    "maximum_typedledger_false_rejection_percent": 3.0,
+    "minimum_models_reproducing_effect": 2
+  }
+}
